@@ -53,6 +53,13 @@ public class Event {
     @Column(name = "totalCapacity")
     private Integer totalCapacity;
 
+    /**
+     * Số chỗ đã giữ (member + guest, theo CONFIRMED_STATUSES) — không lưu DB,
+     * được EventService gắn vào trước khi trả về API để FE hiển thị "x/y đã đăng ký".
+     */
+    @Transient
+    private Long currentParticipants;
+
     @Column(name = "allowWalkIn")
     private Boolean allowWalkIn = false;
 
